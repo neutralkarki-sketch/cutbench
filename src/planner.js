@@ -150,3 +150,11 @@ export function costInPaisa(price, count) {
   if (!/^\d{1,9}(?:\.\d{1,2})?$/.test(rate)) throw new RangeError('Use a price per bar in NPR without commas.');
   return Math.round(Number(rate)*100)*count;
 }
+
+// Avoid suggesting that material loss is zero when it is merely small.
+export function yieldLabel(p) {
+  if (p.used===p.total) return '100%';
+  if (p.yieldPercent>=99.995) return '>99.99%';
+  if (p.yieldPercent<0.005) return '<0.01%';
+  return p.yieldPercent.toFixed(p.yieldPercent>=99.9 || p.yieldPercent<0.1 ? 2 : 1)+'%';
+}

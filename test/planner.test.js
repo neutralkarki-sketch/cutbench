@@ -120,3 +120,11 @@ test('price per bar is optional and uses integer paisa',()=>{
   assert.equal(costInPaisa('0.10',3),30);
   assert.throws(()=>costInPaisa('-5',3));
 });
+
+import {yieldLabel} from '../src/planner.js';
+test('yield distinguishes a full bar from tiny losses',()=>{
+  assert.equal(yieldLabel(plan(6000,3,rows([2997,3000]))),'99.95%');
+  assert.equal(yieldLabel(plan(6000,0,rows([3000,3000]))),'100%');
+  assert.equal(yieldLabel(plan(6000,0.1,rows([5999.9]))),'>99.99%');
+  assert.equal(yieldLabel(plan(6000,3,rows([0.1]))),'<0.01%');
+});

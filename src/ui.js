@@ -110,7 +110,7 @@ function updatePlan() {
     const cost=costInPaisa(el('price').value,p.bars.length);
     const profile=el('profile').value.trim();
     el('bars').textContent=p.bars.length;
-    el('yield').textContent=p.yieldPercent.toFixed(1)+'%';
+    el('yield').textContent=yieldLabel(p);
     el('cost').textContent=cost===null?'—':(cost/100).toLocaleString('en-US',{maximumFractionDigits:2});
     el('offcut').textContent=fmt(p.offcut);
     el('proof').textContent=p.proven?'Minimum bars':'Estimated plan';
