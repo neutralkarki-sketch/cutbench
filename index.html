@@ -4,6 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Paste a parts list, plan bar and pipe cuts in millimetres and estimate stock costs. Print a cutting sheet or copy a supplier request.">
+<link rel="canonical" href="https://neutralkarki-sketch.github.io/cutbench/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://neutralkarki-sketch.github.io/cutbench/">
+<meta property="og:title" content="CutBench · Bar and pipe cutting planner">
+<meta property="og:description" content="Paste your parts list, estimate material cost and print a cutting layout with blade loss included.">
+<meta property="og:image" content="https://neutralkarki-sketch.github.io/cutbench/preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="CutBench sample layout for eleven parts using three six-metre bars with a three-millimetre kerf.">
+<meta name="twitter:card" content="summary_large_image">
 <title>CutBench • Bar &amp; pipe cutting planner</title>
 <style>
 :root{--ink:#15263b;--mut:#51657b;--rule:#d8e0e8;--blue:#194c9f;--paper:#f4f6f9;--orange:#ff743c}
@@ -114,6 +124,13 @@ nav{min-height:40px}button,aside,footer,.intro,.tools,#copyStatus{display:none!i
 .stats strong,#cost{font-size:17px}.bar{padding:10px 0}.track{height:32px}.sheet{break-inside:avoid}
 #printTitle{display:block;font-weight:bold;font-size:17px;margin-top:10px;overflow-wrap:anywhere}
 }
+
+.project-links{display:flex;align-items:center;gap:15px;flex-wrap:wrap}
+.project-links a{color:inherit;text-underline-offset:3px;font-weight:600}
+.project-links button{padding:7px 12px;font-size:13px;color:inherit}
+#shareNote{width:100%;overflow-wrap:anywhere}
+#shareNote:empty{display:none}
+@media print{.project-links,#shareNote{display:none}}
 </style>
 </head>
 <body>
@@ -170,7 +187,15 @@ nav{min-height:40px}button,aside,footer,.intro,.tools,#copyStatus{display:none!i
 </section>
 </div>
 </main>
-<footer><span>All calculations stay in this browser. No account needed.</span><a href="https://github.com/neutralkarki-sketch/cutbench/issues" target="_blank" rel="noopener">Report a problem ↗</a></footer>
+<footer>
+<span>All calculations stay in this browser. No account needed.</span>
+<div class="project-links">
+<a href="https://github.com/neutralkarki-sketch/cutbench" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+<a href="https://github.com/neutralkarki-sketch/cutbench/issues/new/choose" target="_blank" rel="noopener noreferrer">Give feedback ↗</a>
+<button type="button" id="shareTool">Share CutBench</button>
+</div>
+<span id="shareNote" role="status"></span>
+</footer>
 <script type="module">
 // Public inputs use millimetres. Work in integer tenths to keep fits exact.
 function ticks(value, label, allowZero = false) {
@@ -526,6 +551,27 @@ function example() {
 el('sample').onclick=()=>{if (confirm('Replace this job with the example?')) example();};
 example();
 
+
+// Only share the public home page, never form contents or URL parameters.
+const publicPage = 'https://neutralkarki-sketch.github.io/cutbench/';
+document.getElementById('shareTool').onclick = async () => {
+  const status = document.getElementById('shareNote');
+  status.textContent = '';
+  if (navigator.share) {
+    try {
+      await navigator.share({title:'CutBench', url:publicPage});
+      return;
+    } catch (error) {
+      if (error.name === 'AbortError') return;
+    }
+  }
+  try {
+    await navigator.clipboard.writeText(publicPage);
+    status.textContent = 'Link copied. Your inputs stayed on this device.';
+  } catch {
+    status.textContent = 'Copy this link to share the tool — ' + publicPage;
+  }
+};
 </script>
 </body>
 </html>
