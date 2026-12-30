@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Paste a parts list, plan bar and pipe cuts in millimetres and estimate stock costs. Print a cutting sheet or copy a supplier request.">
+<title>CutBench • Bar &amp; pipe cutting planner</title>
+<style>
+:root{--ink:#15263b;--mut:#51657b;--rule:#d8e0e8;--blue:#194c9f;--paper:#f4f6f9;--orange:#ff743c}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.48 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+header{background:white;border-bottom:1px solid var(--rule)}
+nav,main,footer{width:min(1210px,94%);margin:auto}
+nav,.flex,.tools,.brand,button,.legend,.item,.boxhead{display:flex;align-items:center;gap:10px}
+nav,.flex,.boxhead{justify-content:space-between}
+nav{min-height:72px}
+.brand{letter-spacing:-1px;font-size:23px;font-weight:800}
+button,input,textarea{font:inherit;color:inherit;border-radius:8px;background:#fff;border:1px solid #cdd7e3}
+input,textarea{width:100%;min-width:0;padding:10px 11px;font-size:15px;font-weight:500}
+button{font-size:14px;font-weight:650;cursor:pointer;padding:10px 14px;justify-content:center;line-height:1.25}
+button:hover{background:#edf3fb;border-color:#8099b6}
+button:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid #457bcc;outline-offset:2px}
+button:disabled{opacity:.45;cursor:default}
+.primary{background:var(--ink);color:white;border-color:var(--ink)}
+.primary:hover{background:#304761}
+.accent{background:#ff733b;color:#251406;border-color:#fb743e}
+.accent:hover{background:#ff8f5e}
+.ghost{background:none;color:var(--blue);border:none;padding:7px}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(28px,3vw,37px);line-height:1.2;letter-spacing:-1.35px}
+h2{font-size:18px;letter-spacing:-.4px}
+h3{font-size:15px}
+small,.muted,footer{color:var(--mut);font-size:13px}
+.intro{margin:27px 0 22px}
+.intro p{color:var(--mut);margin-top:7px}
+.grid{display:grid;grid-template-columns:minmax(315px,345px) minmax(0,1fr);gap:22px;align-items:start}
+.box{background:#fff;border:1px solid var(--rule);border-radius:14px;padding:21px;min-width:0}
+.boxhead{margin-bottom:16px;flex-wrap:wrap}
+label,.head{font-size:13px;font-weight:650;display:block}
+label input{display:block;margin-top:5px}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0}
+hr{border:none;border-top:1px solid var(--rule);margin:20px 0 12px}
+.item{display:grid;grid-template-columns:24px minmax(78px,1.45fr) minmax(60px,1fr) 31px;gap:8px;margin:9px 0}
+.item input{padding:8px 10px}
+.item button{font-size:20px;font-weight:400;color:var(--mut);padding:5px;background:none;border:0}
+.item button:hover{background:#fee9e2;color:#9c2e0b}
+.tag{display:inline-grid;place-items:center;align-self:center;border-radius:5px;font:bold 12px/24px ui-monospace,monospace;color:#11263b}
+.head{color:var(--mut);margin:14px 0 6px}
+#add{width:100%;border-style:dashed;color:var(--blue);margin-top:12px}
+#pastebox{margin:12px 0;background:#eef3f8;padding:12px;border-radius:10px}
+textarea{resize:vertical;font-family:ui-monospace,monospace;font-size:14px;margin:7px 0;min-height:100px}
+#pastebox .tools{flex-wrap:wrap}
+#pasteError,#error{color:#952b16;font-size:14px;font-weight:550}
+#error{padding:18px;background:#fff1ea;border:1px solid #f0c7b9;border-radius:12px}
+#pasteError:not(:empty){padding:8px 0}
+details{font-size:13px;color:var(--mut);margin-top:18px}
+summary{font-weight:650;color:var(--ink);cursor:pointer}
+details p{margin-top:8px}
+.stats{border-radius:14px;background:var(--ink);color:white;padding:21px 23px;display:grid;grid-template-columns:.87fr 1fr 1fr 1.28fr;gap:14px}
+.stats>div{min-width:0}
+.stats span{font-size:12px;font-weight:600;color:#c4d0df;display:block;margin-bottom:4px}
+.stats strong{font-size:clamp(21px,2.2vw,29px);font-weight:650;letter-spacing:-.7px;overflow-wrap:anywhere}
+.stats div:first-child strong{color:#ff9664}
+#cost{font-size:clamp(18px,2vw,26px)}
+#results{display:grid;gap:16px;min-width:0}
+#report,.map{min-width:0}
+.legend{gap:13px;flex-wrap:wrap;margin:12px 0 16px;color:var(--mut);font-size:13px}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{height:12px;width:12px;border-radius:3px;display:inline-block}
+.badge{display:inline-flex;align-items:center;font-size:12px;line-height:1.4;font-weight:650;background:#e3f6ef;color:#17644f;padding:6px 10px;border-radius:6px}
+.badge.estimate{background:#fff1cb;color:#804916}
+.ruler{display:flex;justify-content:space-between;background:repeating-linear-gradient(to right,#b4c1ce 0 1px,transparent 1px 2%) left bottom/100% 6px no-repeat;padding-bottom:8px;font-size:11px;color:var(--mut)}
+.bar{border-top:1px solid #dce4eb;padding:16px 0;break-inside:avoid}
+.bar:last-child{padding-bottom:2px}
+.bar .flex{flex-wrap:wrap;gap:4px}
+.track{height:46px;border-radius:6px;background:#edf1f5;display:flex;overflow:hidden;margin:9px 0}
+.seg{height:100%;min-width:0;display:grid;place-items:center;overflow:hidden;font-weight:700;color:#162b40;font-size:14px;white-space:nowrap;box-shadow:inset -1px 0 white}
+.waste{background:repeating-linear-gradient(-45deg,#e9eef3 0 4px,#bdcbd8 4px 6px)}
+.loss{background:#3b4b60;min-width:0}
+.bar p{font-size:13px;line-height:1.6;color:#354e65}
+.bar small{text-align:right}
+.sheet p{white-space:pre-wrap;overflow-wrap:anywhere}
+.sheet .boxhead{margin-bottom:10px}
+#receipt{font-size:14px;color:#43556c}
+#copyStatus{font-size:13px;color:#135f48}
+footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;margin:20px auto 28px}
+a{color:var(--blue)}
+[hidden]{display:none!important}
+#printTitle{display:none}
+@media(max-width:940px){
+.grid{grid-template-columns:309px minmax(0,1fr);gap:14px}
+.box{padding:16px}.stats{grid-template-columns:1fr 1fr;padding:16px}
+.seg{font-size:12px}
+}
+@media(max-width:765px){
+nav,main,footer{width:92%}
+.grid{grid-template-columns:minmax(0,1fr)}
+nav{min-height:62px}.brand{font-size:20px;gap:6px}
+button{font-size:13px;padding:10px}.tools{gap:6px}
+nav .tools svg{display:none}
+.intro{margin:21px 0 18px}.intro p{font-size:14px}
+.box{padding:16px}.item input,input,textarea{font-size:16px}
+.seg{font-size:11px}
+}
+@media(max-width:400px){nav{flex-wrap:wrap;padding:12px 0}.brand svg{width:26px}.box{padding:13px}.tag{font-size:11px}}
+@media print{
+@page{margin:13mm}
+body{background:white;color:#000;font-size:11pt;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+nav,main,footer{width:100%}
+nav{min-height:40px}button,aside,footer,.intro,.tools,#copyStatus{display:none!important}
+.grid,#results{display:block}.box{padding:10px 0;border:0}
+.stats{color:#111;background:white;grid-template-columns:repeat(4,1fr);padding:12px 0;border-bottom:1px solid #999}
+.stats span,.stats div:first-child strong{color:#111}
+.stats strong,#cost{font-size:17px}.bar{padding:10px 0}.track{height:32px}.sheet{break-inside:avoid}
+#printTitle{display:block;font-weight:bold;font-size:17px;margin-top:10px;overflow-wrap:anywhere}
+}
+</style>
+</head>
+<body>
+<header><nav>
+<div class="brand"><svg width="34" height="34" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="9" fill="#ff743c"/><path d="M6 10H21L15 26H6ZM24 10H30V26H18Z" fill="#14253b"/><path d="M9 10v5m4-5v3m14-3v5" stroke="#ff743c" stroke-width="1.7"/></svg>CutBench</div>
+<div class="tools"><button id="csv"><svg width="16" height="16" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M9 1v10m-4-4 4 4 4-4M2 12v4h14v-4"/></svg>CSV</button>
+<button id="print" class="primary">Print / PDF</button></div>
+</nav></header>
+<main>
+<div class="intro"><h1>Bar &amp; pipe cutting planner</h1>
+<p>Paste your parts list to see what to buy, where to cut and what’s left.</p></div>
+<div id="printTitle"></div>
+<div class="grid">
+<aside class="box">
+<div class="boxhead"><h2>Job details</h2><button class="ghost" id="sample">Load example</button></div>
+<label>Material or profile<input id="profile" maxlength="80" placeholder="e.g. 25 mm square tube" autocomplete="off"></label>
+<div class="fields"><label>Bar length (mm)<input id="stock" inputmode="decimal" value="6000"></label><label>Kerf (mm)<input id="kerf" inputmode="decimal" value="3"></label></div>
+<label>Price per bar (NPR) <small>· optional</small><input id="price" inputmode="decimal" placeholder="Enter your supplier’s price"></label>
+<hr>
+<div class="flex"><h2>Parts</h2><button id="paste" class="ghost" aria-expanded="false" aria-controls="pastebox">Paste list</button></div>
+<div id="pastebox" hidden><label for="pasted">Paste length (mm) and quantity</label>
+<small>Two spreadsheet columns or one pair per line. Nepali digits work too. Omit thousands separators.</small>
+<textarea id="pasted" placeholder="2200 × 4&#10;1450 × 4&#10;800 × 3"></textarea>
+<div id="pasteError" role="alert"></div>
+<div class="tools"><button id="apply" class="primary">Replace list</button><button id="cancel">Cancel</button></div></div>
+<div class="item head"><span>#</span><span>Length (mm)</span><span>Qty</span></div>
+<div id="rows"></div><button id="add">+ Add part</button>
+<details><summary>How the math works</summary>
+<p>Kerf is the material lost per cut. Each bar starts with usable ends. A piece ending exactly at the far end needs no final cut. Otherwise a full kerf must fit.</p>
+<p>Use one material and profile per job. No end trimming, clamping allowance or machining tolerance is included. Check dimensions and allowances before cutting.</p>
+<p>“Minimum bars” means the count is proven for these inputs. Larger jobs may show a feasible estimate. Up to 500 pieces, 50 rows and 0.1 mm precision.</p></details>
+</aside>
+<section id="report" aria-label="Cutting plan">
+<div role="alert" id="error" hidden></div>
+<div id="results">
+<div class="stats" aria-live="polite">
+<div><span>Bars to buy</span><strong id="bars"></strong></div>
+<div><span>Material yield</span><strong id="yield"></strong></div>
+<div><span>Offcuts (mm)</span><strong id="offcut"></strong></div>
+<div><span>Material cost (NPR)</span><strong id="cost"></strong></div>
+</div>
+<div class="box map">
+<div class="boxhead"><h2>Cutting layout</h2><span id="proof" class="badge"></span></div>
+<p class="muted" id="summary"></p>
+<div class="legend" id="legend"></div>
+<div class="ruler" id="ruler"></div><div id="layout"></div>
+</div>
+<div class="box sheet">
+<div class="boxhead"><h2>Supplier request</h2><button class="accent" id="copy">Copy request</button></div>
+<p id="receipt"></p><p id="copyStatus" role="status"></p>
+</div>
+<small>Check end trim, clamping allowance and tolerances separately. Material cost excludes labor, tax and delivery.</small>
+</div>
+</section>
+</div>
+</main>
+<footer><span>All calculations stay in this browser. No account needed.</span><a href="https://github.com/neutralkarki-sketch/cutbench/issues" target="_blank" rel="noopener">Report a problem ↗</a></footer>
+<script type="module">
+/* APP */
+</script>
+</body>
+</html>

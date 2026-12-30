@@ -1,0 +1,9 @@
+{
+  "name": "cutbench-planner",
+  "description": "Offline, kerf-aware cutting plans for equal-length stock",
+  "version": "0.1.0",
+  "type": "module",
+  "private": true,
+  "license": "MIT",
+  "scripts": { "build": "node build.js", "test": "node --test" }
+}
