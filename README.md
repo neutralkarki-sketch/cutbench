@@ -4,6 +4,10 @@
 
 Estimate how many identical bars or pipes a job needs. Paste a parts list from a spreadsheet, see a layout for each bar, copy a supplier request and print a cutting sheet. Enter an optional price per bar to calculate the material subtotal in Nepali rupees.
 
+[![CutBench sample layout for eleven parts using three six-metre bars with a three-millimetre kerf.](preview.png)](https://neutralkarki-sketch.github.io/cutbench/)
+
+[Report a problem or suggest an improvement](https://github.com/neutralkarki-sketch/cutbench/issues/new/choose) in English or Nepali. Please use example data only.
+
 ## Try an example
 
 Use 6,000 mm bars and a 3 mm kerf. Select **Paste list**, paste these two columns, then select **Replace list**.
