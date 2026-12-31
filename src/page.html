@@ -180,7 +180,10 @@ nav{min-height:40px}button,aside,footer,.intro,.tools,#copyStatus{display:none!i
 </div>
 <div class="box sheet">
 <div class="boxhead"><h2>Supplier request</h2><button class="accent" id="copy">Copy request</button></div>
-<p id="receipt"></p><p id="copyStatus" role="status"></p>
+<p id="receipt"></p>
+<div class="tools" style="flex-wrap:wrap;margin-top:14px"><button id="toQuote">Copy for QuoteSheet</button><a href="https://neutralkarki-sketch.github.io/cutbench/quotesheet/" target="_blank" rel="noopener noreferrer">Open QuoteSheet ↗</a></div>
+<p class="small" id="handoff">Enter a price per bar to copy a material line.</p>
+<textarea aria-label="Material line for QuoteSheet" id="manualRow" hidden readonly></textarea><p id="copyStatus" role="status"></p>
 </div>
 <small>Check end trim, clamping allowance and tolerances separately. Material cost excludes labor, tax and delivery.</small>
 </div>
@@ -190,6 +193,8 @@ nav{min-height:40px}button,aside,footer,.intro,.tools,#copyStatus{display:none!i
 <footer>
 <span>All calculations stay in this browser. No account needed.</span>
 <div class="project-links">
+<a href="https://neutralkarki-sketch.github.io/cutbench/quotesheet/" target="_blank" rel="noopener noreferrer">QuoteSheet · make a quote ↗</a>
+<a href="https://neutralkarki-sketch.github.io/anka-bridge/" target="_blank" rel="noopener noreferrer">AnkaBridge · convert digits ↗</a>
 <a href="https://github.com/neutralkarki-sketch/cutbench" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
 <a href="https://github.com/neutralkarki-sketch/cutbench/issues/new/choose" target="_blank" rel="noopener noreferrer">Give feedback ↗</a>
 <button type="button" id="shareTool">Share CutBench</button>

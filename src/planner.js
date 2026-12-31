@@ -158,3 +158,11 @@ export function yieldLabel(p) {
   if (p.yieldPercent<0.005) return '<0.01%';
   return p.yieldPercent.toFixed(p.yieldPercent>=99.9 || p.yieldPercent<0.1 ? 2 : 1)+'%';
 }
+
+// A single TSV row for QuoteSheet, without job data in any shared URL.
+export function quoteLine(p,profile,price) {
+  const name=profile.replace(/[\t\r\n]/g,' ').trim() || 'Stock bar';
+  const rate=costInPaisa(price,1);
+  if (rate===null) throw new RangeError('Enter a price per bar first.');
+  return [name+' · '+p.stock+' mm',p.bars.length,(rate/100).toFixed(2)].join('\t');
+}

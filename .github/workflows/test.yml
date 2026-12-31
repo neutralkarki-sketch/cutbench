@@ -14,4 +14,5 @@ jobs:
           node-version: 24
       - run: node --test
       - run: node build.js
-      - run: git diff --exit-code -- index.html
+      - run: node quotesheet/build.js
+      - run: git diff --exit-code -- index.html quotesheet/index.html

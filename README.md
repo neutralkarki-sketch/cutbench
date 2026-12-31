@@ -8,6 +8,14 @@ Estimate how many identical bars or pipes a job needs. Paste a parts list from a
 
 [Report a problem or suggest an improvement](https://github.com/neutralkarki-sketch/cutbench/issues/new/choose) in English or Nepali. Please use example data only.
 
+**More free tools** — [QuoteSheet · create an NPR quotation](https://neutralkarki-sketch.github.io/cutbench/quotesheet/) · [AnkaBridge · convert digits](https://neutralkarki-sketch.github.io/anka-bridge/)
+
+## From cutting plan to quotation
+
+Enter the price per bar, then choose **Copy for QuoteSheet** and **Open QuoteSheet**. Choose **Start blank**, paste the line into **Paste from Excel / CutBench**, and choose **Replace items**. Add labor or other costs before printing. The projects exchange data only through your clipboard.
+
+[Read the QuoteSheet documentation](quotesheet/README.md)
+
 ## Try an example
 
 Use 6,000 mm bars and a 3 mm kerf. Select **Paste list**, paste these two columns, then select **Replace list**.

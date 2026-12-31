@@ -104,11 +104,15 @@ function updatePlan() {
   current=null;
   revision++;
   el('copyStatus').textContent='';
+  el('manualRow').hidden=true;
+  el('manualRow').value='';
   const rows=readRows();
   try {
     const p=plan(ascii(el('stock').value),ascii(el('kerf').value),rows);
     const cost=costInPaisa(el('price').value,p.bars.length);
     const profile=el('profile').value.trim();
+    el('toQuote').disabled=cost===null;
+    el('handoff').textContent=cost===null?'Enter a price per bar to copy a material line.':'Paste this material line into QuoteSheet, then add labor and other costs.';
     el('bars').textContent=p.bars.length;
     el('yield').textContent=yieldLabel(p);
     el('cost').textContent=cost===null?'—':(cost/100).toLocaleString('en-US',{maximumFractionDigits:2});
@@ -190,3 +194,19 @@ function example() {
 }
 el('sample').onclick=()=>{if (confirm('Replace this job with the example?')) example();};
 example();
+
+el('toQuote').onclick=async()=>{
+  if(!current || !el('price').value.trim()) return;
+  const version=revision;
+  const line=quoteLine(current,el('profile').value,el('price').value);
+  try {
+    await navigator.clipboard.writeText(line);
+    if(version===revision) el('copyStatus').textContent='Material line copied. Open QuoteSheet and paste it into the items list.';
+  } catch {
+    if(version!==revision) return;
+    el('manualRow').hidden=false;
+    el('manualRow').value=line;
+    el('manualRow').select();
+    el('copyStatus').textContent='Select Copy, then paste the material line into QuoteSheet.';
+  }
+};
