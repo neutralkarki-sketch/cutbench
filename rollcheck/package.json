@@ -1,0 +1,7 @@
+{
+  "name": "rollcheck",
+  "version": "1.0.0",
+  "type": "module",
+  "license": "MIT",
+  "scripts": { "test": "node --test" }
+}

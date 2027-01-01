@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Compare a roster with form submissions. Find missing IDs, duplicates and unexpected responses in your browser. Supports Nepali and English digits.">
+<title>RollCheck · Find missing submissions</title>
+<link rel="stylesheet" href="style.css">
+<header><strong><span class="mark">✓</span> RollCheck</strong><a href="https://github.com/neutralkarki-sketch/cutbench/tree/main/rollcheck">View source ↗</a></header>
+<main>
+<section id="editor">
+<div class="eyebrow">ROSTER COMPARISON</div>
+<h1>Who still needs to submit?</h1>
+<p>Paste two lists to find missing work, repeated IDs and unexpected responses.</p>
+<div class="bar">
+<strong>One ID per line</strong>
+<div><button id="example">Try example</button> <button id="clear">Clear both</button></div>
+</div>
+<p class="hint" id="help">Copy the ID column without its header. You can include a name in the next spreadsheet column, separated by a tab. Keep leading zeros.</p>
+<div class="inputs">
+<label for="roster">Class roster <span id="nr"></span>
+<textarea id="roster" aria-describedby="help" spellcheck="false" autocomplete="off" placeholder="001&#10;002&#10;003"></textarea></label>
+<label for="work">Submissions <span id="nw"></span>
+<textarea id="work" aria-describedby="help" spellcheck="false" autocomplete="off" placeholder="००१&#10;003"></textarea></label>
+</div>
+<div class="options"><label><input type="checkbox" id="ignore"> Ignore letter case</label>
+<label><input type="checkbox" id="none"> No submissions received</label></div>
+<div class="bar"><button class="primary" id="run">Compare lists ↓</button><span class="hint">०१२ = 012 &nbsp; · &nbsp; 012 ≠ 12</span></div>
+<p id="error" role="alert"></p>
+</section>
+<section id="report" hidden>
+<div class="bar"><h2 tabindex="-1" id="heading">Submission report</h2><button id="download">Export all CSV</button></div>
+<p class="hint">Counts show unique IDs. Check flagged rows before following up.</p>
+<div id="groups" role="group" aria-label="Filter by status"></div>
+<div class="bar"><strong id="detail"></strong><button id="copy">Copy IDs</button></div>
+<p id="notice" role="status"></p>
+<textarea id="manual" aria-label="IDs to copy manually" readonly hidden></textarea>
+<div class="scroll" tabindex="0" role="region" aria-label="Comparison rows">
+<table><thead><tr><th>ID</th><th>Name</th><th>Roster row</th><th>Submission row</th><th>Notes</th></tr></thead><tbody></tbody></table>
+</div>
+<p class="hint" id="page"></p><button id="prev">Previous</button> <button id="next">Next</button>
+<p class="hint">Import ID columns as text to preserve zeros. Formula-like values get a leading apostrophe on export.</p>
+</section>
+<footer>Processed on this device. No uploads or saved lists. <a href="https://github.com/neutralkarki-sketch/cutbench/issues/new?title=RollCheck%20feedback">Feedback with sample data ↗</a></footer>
+</main>
+<script type="module" src="app.js"></script>
+</html>

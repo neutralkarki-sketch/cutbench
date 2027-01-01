@@ -10,6 +10,8 @@ Estimate how many identical bars or pipes a job needs. Paste a parts list from a
 
 **More free tools** — [QuoteSheet · create an NPR quotation](https://neutralkarki-sketch.github.io/cutbench/quotesheet/) · [AnkaBridge · convert digits](https://neutralkarki-sketch.github.io/anka-bridge/)
 
+**[RollCheck · find missing submissions](https://neutralkarki-sketch.github.io/cutbench/rollcheck/)** — Paste a class roster and form responses to copy outstanding IDs and flag duplicates. [Example and source](rollcheck/)
+
 ## From cutting plan to quotation
 
 Enter the price per bar, then choose **Copy for QuoteSheet** and **Open QuoteSheet**. Choose **Start blank**, paste the line into **Paste from Excel / CutBench**, and choose **Replace items**. Add labor or other costs before printing. The projects exchange data only through your clipboard.
