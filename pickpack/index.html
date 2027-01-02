@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PickPack · Bulk pick lists &amp; packing slips</title>
+<meta name="description" content="Paste shop orders to total stock by product and print separate order checklists. Works locally with English and Nepali quantities.">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<header><strong><svg aria-hidden="true" viewBox="0 0 32 32" width="34" height="34" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9 16 2 29 9V23L16 30 3 23Z M3 9 16 16 29 9M16 16V30M10 5.4 23 12.3V18"/></svg> PickPack</strong><a href="https://github.com/neutralkarki-sketch/cutbench/tree/main/pickpack">Source &amp; guide ↗</a></header>
+<main>
+<section id="editor">
+<p class="tag">ORDER PREP</p>
+<h1>Pick once. Pack by order.</h1>
+<p>Collect the right totals from your shelves, then check off each parcel as you pack.</p>
+<div class="panel">
+<div class="bar"><label for="input">Order lines</label><div><button id="sample">Try sample</button> <button id="clear">Clear</button></div></div>
+<p class="help" id="help">Paste three columns from a spreadsheet or type one row per line with | separators. Include the size or color in each item name.</p>
+<div class="fields" id="format">Order ID &nbsp; | &nbsp; Item or SKU &nbsp; | &nbsp; Quantity</div>
+<textarea id="input" rows="6" placeholder="A-101 | Grid notebook | 2&#10;A-102 | Blue pen | ४&#10;A-103 | Grid notebook | 1" aria-describedby="help format" autocomplete="off" spellcheck="false"></textarea>
+<div class="bar"><button class="primary" id="build">Build checklists →</button><span class="help">Exact names · Whole units only</span></div>
+<p role="alert" id="error"></p>
+<div id="warning" hidden><h2>Check repeated items</h2><p>These items appear more than once in the same order. Edit the lines above or confirm that the quantities should be added.</p><ul id="repeats"></ul><button id="accept">Sum repeated lines</button></div>
+</div>
+</section>
+<section id="result" hidden>
+<div id="summary" tabindex="-1"></div>
+<div class="bar actions">
+<div class="switch"><button id="pick">Pick list</button><button id="pack">Packing slips</button></div>
+<div><button id="copy">Copy table</button> <button id="save">CSV</button> <button id="print">Print / PDF</button></div>
+</div>
+<p role="status" id="status"></p>
+<textarea hidden readonly id="manual" rows="4" aria-label="Table for manual copying"></textarea>
+<div class="bar"><h2 id="title"></h2><span id="progress" aria-live="polite"></span></div>
+<div id="lists"></div>
+<p class="help">Checks last until you edit or leave. Copy and CSV include all rows in this view, without check marks. Import IDs as text to keep leading zeros.</p>
+</section>
+</main>
+<footer><span>Runs in your browser. No uploads or saved orders.</span><a href="https://github.com/neutralkarki-sketch/cutbench/issues/new?title=PickPack%20feedback">Feedback with sample data ↗</a></footer>
+</body>
+</html>

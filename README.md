@@ -10,6 +10,8 @@ Estimate how many identical bars or pipes a job needs. Paste a parts list from a
 
 **More free tools** — [QuoteSheet · create an NPR quotation](https://neutralkarki-sketch.github.io/cutbench/quotesheet/) · [AnkaBridge · convert digits](https://neutralkarki-sketch.github.io/anka-bridge/)
 
+**[PickPack · prepare shop orders](https://neutralkarki-sketch.github.io/cutbench/pickpack/)** — Paste spreadsheet rows to total stock across orders and print packing slips for each parcel. [Example and source](pickpack/)
+
 **[RollCheck · find missing submissions](https://neutralkarki-sketch.github.io/cutbench/rollcheck/)** — Paste a class roster and form responses to copy outstanding IDs and flag duplicates. [Example and source](rollcheck/)
 
 ## From cutting plan to quotation
